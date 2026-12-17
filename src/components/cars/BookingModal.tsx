@@ -68,20 +68,9 @@ export const BookingModal: React.FC<BookingModalProps> = ({
     try {
       await db.createBooking({
         carId: car._id,
-        carName: car.name,
-        carImage: car.image,
-        carType: car.type,
-        pickupLocation: car.pickupLocation,
-        userId: user._id,
-        userName: user.name,
-        userEmail: user.email,
         startDate,
         endDate,
-        totalDays,
-        dailyPrice: car.dailyPrice,
         driverNeeded,
-        driverFee: driverTotalFee,
-        totalPrice,
         specialNote: specialNote.trim() || undefined
       });
 

@@ -111,10 +111,20 @@ export const Footer: React.FC = () => {
                 </button>
               </li>
               <li>
-                <span className="text-slate-500 cursor-not-allowed">Corporate Fleet Programs</span>
+                <button
+                  onClick={() => navigate('/my-cars')}
+                  className="hover:text-amber-400 transition-colors text-left"
+                >
+                  My Added Vehicles
+                </button>
               </li>
               <li>
-                <span className="text-slate-500 cursor-not-allowed">Chauffeur Service Options</span>
+                <button
+                  onClick={() => navigate('/login')}
+                  className="hover:text-amber-400 transition-colors text-left"
+                >
+                  Account Sign In
+                </button>
               </li>
             </ul>
           </div>

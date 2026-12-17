@@ -24,29 +24,14 @@ export const ExploreCarsPage: React.FC = () => {
   const [showOnlyAvailable, setShowOnlyAvailable] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
 
-  // Fetch cars with MongoDB $regex and $in operator simulation
   useEffect(() => {
     const loadCars = async () => {
       setIsLoading(true);
       try {
-        const query: any = {};
-        
-        // Use MongoDB $regex operator if searchTerm is present
-        if (searchTerm.trim()) {
-          query.name = {
-            $regex: searchTerm.trim(),
-            $options: 'i'
-          };
-        }
-
-        // Use MongoDB $in operator if car type filter is set
-        if (selectedType !== 'ALL') {
-          query.type = {
-            $in: [selectedType]
-          };
-        }
-
-        const results = await db.findCars(query);
+        const results = await db.findCars({
+          search: searchTerm.trim() || undefined,
+          type: selectedType,
+        });
         setCars(results);
       } catch (err) {
         console.error('Error fetching cars:', err);
@@ -55,7 +40,6 @@ export const ExploreCarsPage: React.FC = () => {
       }
     };
 
-    // Debounce search input slightly
     const timer = setTimeout(() => {
       loadCars();
     }, 200);

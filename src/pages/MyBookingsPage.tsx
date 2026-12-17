@@ -32,7 +32,7 @@ export const MyBookingsPage: React.FC = () => {
     if (!user) return;
     setIsLoading(true);
     try {
-      const userBookings = await db.getUserBookings(user._id);
+      const userBookings = await db.getUserBookings();
       setBookings(userBookings);
     } catch (err) {
       console.error('Error fetching bookings:', err);
@@ -98,7 +98,7 @@ export const MyBookingsPage: React.FC = () => {
     if (!cancellingBooking) return;
     setIsCancelling(true);
     try {
-      await db.cancelBooking(cancellingBooking._id, user._id);
+      await db.cancelBooking(cancellingBooking._id);
       showToast('Reservation has been cancelled.', 'info');
       setBookings((prev) =>
         prev.map((b) => (b._id === cancellingBooking._id ? { ...b, status: 'Cancelled' } : b))
@@ -160,8 +160,8 @@ export const MyBookingsPage: React.FC = () => {
                       alt={booking.carName}
                       className="w-24 h-18 sm:w-28 sm:h-20 object-cover rounded-xl shrink-0 border border-slate-200 dark:border-slate-700"
                       referrerPolicy="no-referrer"
-                      onError={(e: any) => {
-                        e.target.src = 'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=800&q=80';
+                      onError={(e: React.SyntheticEvent<HTMLImageElement>) => {
+                        e.currentTarget.src = '/images/car_porsche_taycan_1790701595291.jpg';
                       }}
                     />
                     <div className="min-w-0 flex-1 space-y-1">

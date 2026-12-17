@@ -149,12 +149,18 @@ export const Navbar: React.FC = () => {
                 aria-expanded={dropdownOpen}
                 aria-haspopup="true"
               >
-                <img
-                  src={user.photoURL || `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(user.name)}`}
-                  alt={user.name}
-                  className="w-8 h-8 rounded-full object-cover border border-slate-300 dark:border-slate-700"
-                  referrerPolicy="no-referrer"
-                />
+                {user.photoURL ? (
+                  <img
+                    src={user.photoURL}
+                    alt={user.name}
+                    className="w-8 h-8 rounded-full object-cover border border-slate-300 dark:border-slate-700"
+                    referrerPolicy="no-referrer"
+                  />
+                ) : (
+                  <span className="w-8 h-8 rounded-full bg-amber-500/20 text-amber-700 dark:text-amber-300 border border-amber-500/30 flex items-center justify-center text-xs font-bold uppercase">
+                    {user.name.slice(0, 2)}
+                  </span>
+                )}
                 <span className="hidden lg:block text-xs font-semibold text-slate-800 dark:text-slate-200 max-w-[120px] truncate">
                   {user.name}
                 </span>

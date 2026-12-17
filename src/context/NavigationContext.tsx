@@ -10,43 +10,34 @@ const NavigationContext = createContext<NavigationContextType | undefined>(undef
 
 export const NavigationProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const getInitialPath = () => {
-    // Check hash first or pathname
-    const hash = window.location.hash.replace(/^#/, '');
-    if (hash) return hash;
-    return window.location.pathname || '/';
+    const pathname = window.location.pathname || '/';
+    if (pathname === '/' && window.location.hash.startsWith('#/')) {
+      return window.location.hash.slice(1);
+    }
+    return pathname;
   };
 
   const [currentPath, setCurrentPath] = useState<string>(getInitialPath);
 
   useEffect(() => {
     const handlePopState = () => {
-      const hash = window.location.hash.replace(/^#/, '');
-      setCurrentPath(hash || window.location.pathname || '/');
+      setCurrentPath(window.location.pathname || '/');
     };
 
     window.addEventListener('popstate', handlePopState);
-    window.addEventListener('hashchange', handlePopState);
     return () => {
       window.removeEventListener('popstate', handlePopState);
-      window.removeEventListener('hashchange', handlePopState);
     };
   }, []);
 
   const navigate = (path: string) => {
     if (path === currentPath) return;
-    try {
-      window.history.pushState({}, '', path);
-      // Also sync hash for guaranteed static server reload resilience
-      window.location.hash = path;
-    } catch {
-      window.location.hash = path;
-    }
+    window.history.pushState({}, '', path);
     setCurrentPath(path);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const getRouteParams = (): { id?: string } => {
-    // Match /cars/:id
     const matchCar = currentPath.match(/^\/cars\/([a-zA-Z0-9_-]+)$/);
     if (matchCar) {
       return { id: matchCar[1] };

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
 import { ToastProvider } from './context/ToastContext';
@@ -16,53 +16,77 @@ import { RegisterPage } from './pages/RegisterPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { LoadingSpinner } from './components/common/LoadingSpinner';
 
-const AppRouter: React.FC = () => {
-  const { currentPath, getRouteParams } = useNavigation();
-  const { isLoading, user } = useAuth();
+const PrivateRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const { user, isLoading } = useAuth();
+  const { navigate } = useNavigation();
 
-  // If restoring authenticated session on reload, display brief spinner to avoid race condition
-  if (isLoading) {
+  useEffect(() => {
+    if (!isLoading && !user) {
+      navigate('/login');
+    }
+  }, [isLoading, user, navigate]);
+
+  if (isLoading || !user) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-slate-950">
-        <LoadingSpinner label="Initializing DriveFleet Secure Session..." size="lg" />
+      <div className="py-16">
+        <LoadingSpinner label="Verifying authenticated session..." />
       </div>
     );
   }
 
-  // Routing resolution
+  return <>{children}</>;
+};
+
+const AppRouter: React.FC = () => {
+  const { currentPath, getRouteParams } = useNavigation();
+  const { isLoading } = useAuth();
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-slate-950">
+        <LoadingSpinner label="Verifying DriveFleet Session..." size="lg" />
+      </div>
+    );
+  }
+
   const renderContent = () => {
-    // Exact match home
     if (currentPath === '' || currentPath === '/') {
       return <HomePage />;
     }
 
-    // Explore cars
     if (currentPath === '/cars') {
       return <ExploreCarsPage />;
     }
 
-    // Car details: /cars/:id
     const routeParams = getRouteParams();
     if (routeParams.id) {
       return <CarDetailsPage carId={routeParams.id} />;
     }
 
-    // Private route: Add Car
     if (currentPath === '/add-car') {
-      return <AddCarPage />;
+      return (
+        <PrivateRoute>
+          <AddCarPage />
+        </PrivateRoute>
+      );
     }
 
-    // Private route: My Added Cars
     if (currentPath === '/my-cars') {
-      return <MyAddedCarsPage />;
+      return (
+        <PrivateRoute>
+          <MyAddedCarsPage />
+        </PrivateRoute>
+      );
     }
 
-    // Private route: My Bookings
     if (currentPath === '/my-bookings') {
-      return <MyBookingsPage />;
+      return (
+        <PrivateRoute>
+          <MyBookingsPage />
+        </PrivateRoute>
+      );
     }
 
-    // Auth routes
     if (currentPath === '/login') {
       return <LoginPage />;
     }
@@ -71,16 +95,13 @@ const AppRouter: React.FC = () => {
       return <RegisterPage />;
     }
 
-    // Fallback 404
     return <NotFoundPage />;
   };
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors">
       <Navbar />
-      <main className="flex-1">
-        {renderContent()}
-      </main>
+      <main className="flex-1">{renderContent()}</main>
       <Footer />
     </div>
   );

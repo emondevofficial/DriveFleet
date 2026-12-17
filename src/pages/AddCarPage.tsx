@@ -11,24 +11,20 @@ const CAR_TYPES: CarType[] = ['Sedan', 'SUV', 'Luxury', 'Sports', 'Electric', 'H
 // Quick high-res car image presets for convenience
 const PRESET_IMAGES = [
   {
-    name: 'Porsche Taycan',
+    name: 'Taycan Coupe',
     url: '/images/car_porsche_taycan_1790701595291.jpg'
   },
   {
-    name: 'Tesla Model 3',
+    name: 'Model 3 Sedan',
     url: '/images/car_tesla_model3_1790701583962.jpg'
   },
   {
-    name: 'Range Rover Velar',
+    name: 'Velar SUV',
     url: '/images/car_range_rover_1790701604992.jpg'
   },
   {
-    name: 'BMW M4 Competition',
+    name: 'M4 Performance',
     url: '/images/car_bmw_m4_1790701616183.jpg'
-  },
-  {
-    name: 'Mercedes-Benz Luxury',
-    url: 'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1200&q=80'
   }
 ];
 
@@ -113,16 +109,7 @@ export const AddCarPage: React.FC = () => {
         pickupLocation: pickupLocation.trim(),
         description: description.trim(),
         availability,
-        features: [
-          'GPS Navigation',
-          'Bluetooth Audio',
-          'Keyless Digital Entry',
-          'Multi-Zone Climate Control',
-          'Premium Sound System'
-        ],
-        ownerId: user._id,
-        ownerName: user.name,
-        ownerEmail: user.email
+        features: []
       });
 
       showToast(`Congratulations! ${name} is now listed on DriveFleet.`, 'success');
@@ -391,8 +378,8 @@ export const AddCarPage: React.FC = () => {
                 src={image}
                 alt="Preview"
                 className="w-20 h-14 object-cover rounded-lg border border-slate-300 dark:border-slate-600"
-                onError={(e: any) => {
-                  e.target.src = 'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=800&q=80';
+                onError={(e: React.SyntheticEvent<HTMLImageElement>) => {
+                  e.currentTarget.src = '/images/car_porsche_taycan_1790701595291.jpg';
                 }}
               />
               <div className="text-xs text-slate-500 dark:text-slate-400">
@@ -439,7 +426,7 @@ export const AddCarPage: React.FC = () => {
             className="px-6 py-2.5 text-xs font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 rounded-lg transition-colors shadow-md disabled:opacity-50 flex items-center gap-2"
           >
             <PlusCircle className="w-4 h-4" />
-            <span>{isSubmitting ? 'Publishing Vehicle...' : 'Publish Listing to MongoDB'}</span>
+            <span>{isSubmitting ? 'Publishing Vehicle...' : 'Publish Vehicle Listing'}</span>
           </button>
         </div>
 

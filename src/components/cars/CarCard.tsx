@@ -24,7 +24,7 @@ export const CarCard: React.FC<CarCardProps> = ({ car }) => {
         )}
 
         <img
-          src={imageError ? 'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=800&q=80' : car.image}
+          src={imageError ? '/images/car_porsche_taycan_1790701595291.jpg' : car.image}
           alt={`${car.brand} ${car.name}`}
           referrerPolicy="no-referrer"
           loading="lazy"

@@ -34,11 +34,7 @@ export const MyAddedCarsPage: React.FC = () => {
     if (!user) return;
     setIsLoading(true);
     try {
-      // Find cars where ownerId matches current user or host
-      const allCars = await db.findCars();
-      const myCars = allCars.filter(
-        (c) => c.ownerId === user._id || c.ownerEmail.toLowerCase() === user.email.toLowerCase()
-      );
+      const myCars = await db.getMyAddedCars();
       setCars(myCars);
     } catch (err) {
       console.error('Error fetching user cars:', err);
@@ -77,7 +73,7 @@ export const MyAddedCarsPage: React.FC = () => {
     if (!deletingCar) return;
     setIsDeleting(true);
     try {
-      await db.deleteCar(deletingCar._id, user._id);
+      await db.deleteCar(deletingCar._id);
       showToast(`Removed listing: ${deletingCar.name}`, 'success');
       setCars((prev) => prev.filter((c) => c._id !== deletingCar._id));
       setDeletingCar(null);
@@ -133,8 +129,8 @@ export const MyAddedCarsPage: React.FC = () => {
                     alt={car.name}
                     className="w-full h-full object-cover"
                     referrerPolicy="no-referrer"
-                    onError={(e: any) => {
-                      e.target.src = 'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=800&q=80';
+                    onError={(e: React.SyntheticEvent<HTMLImageElement>) => {
+                      e.currentTarget.src = '/images/car_porsche_taycan_1790701595291.jpg';
                     }}
                   />
                   <div className="absolute top-3 left-3">

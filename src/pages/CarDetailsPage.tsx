@@ -107,7 +107,7 @@ export const CarDetailsPage: React.FC<CarDetailsPageProps> = ({ carId }) => {
           {/* Main Vehicle Showcase Image */}
           <div className="relative aspect-[16/10] bg-slate-100 dark:bg-slate-800 rounded-2xl overflow-hidden border border-slate-200/90 dark:border-slate-800/90 shadow-md">
             <img
-              src={imageError ? 'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=1200&q=80' : car.image}
+              src={imageError ? '/images/car_porsche_taycan_1790701595291.jpg' : car.image}
               alt={car.name}
               onError={() => setImageError(true)}
               className="w-full h-full object-cover"
@@ -126,9 +126,9 @@ export const CarDetailsPage: React.FC<CarDetailsPageProps> = ({ carId }) => {
               </div>
             </div>
 
-            <div className="absolute bottom-4 right-4 flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold backdrop-blur-md bg-slate-950/80 text-amber-400 border border-white/10">
+            <div className="absolute bottom-4 right-4 flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold backdrop-blur-md bg-slate-950/80 text-amber-400 border border-white/10 font-mono tabular-nums">
               <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-              <span>4.95 Driver Score</span>
+              <span>{car.booking_count} {car.booking_count === 1 ? 'Completed Trip' : 'Completed Trips'}</span>
             </div>
           </div>
 
@@ -220,14 +220,14 @@ export const CarDetailsPage: React.FC<CarDetailsPageProps> = ({ carId }) => {
           <div className="p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl flex items-center justify-between gap-4">
             <div className="flex items-center gap-3">
               <div className="w-11 h-11 rounded-full bg-amber-500/10 text-amber-500 flex items-center justify-center font-black">
-                {car.ownerName.charAt(0)}
+                {car.ownerName?.charAt(0) || 'H'}
               </div>
               <div>
                 <div className="text-xs font-bold text-slate-900 dark:text-white">
                   Listed by {car.ownerName}
                 </div>
                 <div className="text-[11px] text-slate-500 dark:text-slate-400">
-                  Verified Host · 100% On-Time Vehicle Handover Rate
+                  Registered DriveFleet Host
                 </div>
               </div>
             </div>

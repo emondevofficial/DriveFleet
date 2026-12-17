@@ -22,14 +22,18 @@ import {
 export const HomePage: React.FC = () => {
   const { navigate } = useNavigation();
   const [cars, setCars] = useState<Car[]>([]);
+  const [stats, setStats] = useState({ totalVehicles: 0, availableVehicles: 0, totalBookings: 0 });
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     const fetchAvailableCars = async () => {
       try {
-        // Fetch minimum 6 available cars from MongoDB database
-        const result = await db.findCars({ availability: 'Available' });
+        const [result, fleetStats] = await Promise.all([
+          db.findCars({ availability: 'Available' }),
+          db.getFleetStats()
+        ]);
         setCars(result.slice(0, 6));
+        setStats(fleetStats);
       } catch (err) {
         console.error('Error fetching available cars:', err);
       } finally {
@@ -83,30 +87,30 @@ export const HomePage: React.FC = () => {
                 </button>
               </div>
 
-              {/* Quiet Proof Highlights */}
+              {/* Live Fleet Highlights */}
               <div className="pt-6 border-t border-slate-200/80 dark:border-slate-800/80 grid grid-cols-3 gap-4 text-xs">
                 <div>
                   <div className="text-xl font-extrabold text-slate-900 dark:text-white font-mono tabular-nums">
-                    250+
+                    {stats.totalVehicles}
                   </div>
                   <div className="text-slate-500 dark:text-slate-400 mt-0.5">
-                    Verified Vehicles
+                    Listed Vehicles
                   </div>
                 </div>
                 <div>
                   <div className="text-xl font-extrabold text-slate-900 dark:text-white font-mono tabular-nums">
-                    4.9 / 5
+                    {stats.availableVehicles}
                   </div>
                   <div className="text-slate-500 dark:text-slate-400 mt-0.5">
-                    Driver Reviews
+                    Ready to Book
                   </div>
                 </div>
                 <div>
                   <div className="text-xl font-extrabold text-slate-900 dark:text-white font-mono tabular-nums">
-                    100%
+                    {stats.totalBookings}
                   </div>
                   <div className="text-slate-500 dark:text-slate-400 mt-0.5">
-                    Secure Checkouts
+                    Total Bookings
                   </div>
                 </div>
               </div>
@@ -133,7 +137,7 @@ export const HomePage: React.FC = () => {
                       Featured Collection
                     </div>
                     <div className="text-base font-bold font-display">
-                      California Coastline Touring Series
+                      DriveFleet Executive Collection
                     </div>
                   </div>
                   <button
@@ -184,10 +188,20 @@ export const HomePage: React.FC = () => {
             ))}
           </div>
         ) : (
-          <div className="text-center py-16 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
-            <p className="text-sm text-slate-500 dark:text-slate-400">
-              No available cars matching the criteria at this moment.
+          <div className="text-center py-16 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 px-6 space-y-4">
+            <p className="text-sm font-medium text-slate-600 dark:text-slate-300">
+              No vehicles have been listed yet.
             </p>
+            <p className="text-xs text-slate-500 dark:text-slate-400 max-w-md mx-auto">
+              Sign in and publish a vehicle to see live fleet listings here.
+            </p>
+            <button
+              onClick={() => navigate('/add-car')}
+              className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-bold rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 transition-colors shadow-sm"
+            >
+              <span>List a Vehicle</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
           </div>
         )}
       </section>
@@ -341,7 +355,7 @@ export const HomePage: React.FC = () => {
               Have a luxury or electric vehicle sitting idle?
             </h3>
             <p className="text-xs text-slate-400">
-              List your car on DriveFleet and earn up to $1,850/month in passive host revenue.
+              List your car on DriveFleet and earn recurring income on your own schedule.
             </p>
           </div>
           <button

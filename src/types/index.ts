@@ -16,7 +16,6 @@ export interface Car {
   description: string;
   availability: AvailabilityStatus;
   booking_count: number;
-  rating: number;
   features: string[];
   ownerId: string;
   ownerName: string;
@@ -42,7 +41,7 @@ export interface Booking {
   driverFee: number;
   totalPrice: number;
   specialNote?: string;
-  bookingDate: string; // ISO string for explore new Date()
+  bookingDate: string;
   status: 'Confirmed' | 'Completed' | 'Cancelled';
 }
 
@@ -52,12 +51,14 @@ export interface User {
   email: string;
   photoURL?: string;
   role: 'user' | 'admin';
+  authProvider?: 'local' | 'google' | 'linked';
   createdAt: string;
 }
 
-export interface AuthSession {
-  user: User;
-  token: string;
+export interface FleetStats {
+  totalVehicles: number;
+  availableVehicles: number;
+  totalBookings: number;
 }
 
 export interface ToastMessage {
